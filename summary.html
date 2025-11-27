@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summary - AgriConnect</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>AgriConnect</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="advisory.html">Advisory</a>
+    <a href="market.html">Market Prices</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="summary.html" class="active">Summary</a>
+    <a href="login.html">Logout</a>
+  </nav>
+</header>
+
+<section class="interactive-cards">
+  <h2>Venture Summary</h2>
+  <p><strong>Problem:</strong> Farmers struggle to access reliable crop advice, fair market prices, and small financial support.</p>
+  <p><strong>Impact:</strong> Crop losses, low income, dependency on middlemen, and delayed access to loans.</p>
+  <p><strong>Solution:</strong> AgriConnect provides smart crop advisory, real-time market prices, and micro-finance support through a unified platform.</p>
+
+  <button class="btn" onclick="downloadPDF()">Download Venture PDF</button>
+</section>
+
+<section class="interactive-cards">
+  <h2>Contact Us</h2>
+  <form id="contactForm" class="login-box">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<script>
+function downloadPDF(){
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    doc.text("AgriConnect Venture Summary", 10, 10);
+    doc.text("Problem: Farmers lack smart digital support.", 10, 20);
+    doc.text("Impact: Crop loss, low income, dependency on middlemen.", 10, 30);
+    doc.text("Solution: AgriConnect provides advice, market, and micro-finance.", 10, 40);
+    doc.save("AgriConnect_Summary.pdf");
+}
+
+// AJAX Contact Form Submission
+document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault(); // Prevent page reload
+    const formData = new FormData(this);
+
+    fetch('/contact', {
+        method: 'POST',
+        body: new URLSearchParams(formData)
+    })
+    .then(res => res.text())
+    .then(data => {
+        alert("Message sent successfully!");
+        document.getElementById('contactForm').reset();
+    })
+    .catch(err => {
+        alert("Error sending message. Please try again.");
+    });
+});
+</script>
+
+</body>
+</html>

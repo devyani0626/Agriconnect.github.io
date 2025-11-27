@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market Prices - AgriConnect</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  table {
+    width: 90%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    box-shadow: 0 0 10px #ccc;
+  }
+  th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ccc;
+  }
+  th {
+    background-color: #2e8b57;
+    color: white;
+  }
+  tr:hover {
+    background-color: #f1fff1;
+    transform: scale(1.01);
+    transition: 0.3s;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>AgriConnect</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="advisory.html">Advisory</a>
+    <a href="market.html" class="active">Market Prices</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="summary.html">Summary</a>
+    <a href="login.html">Logout</a>
+  </nav>
+</header>
+
+<section class="interactive-cards">
+  <h2>Market Prices</h2>
+  <table>
+    <tr>
+      <th>Crop</th>
+      <th>Market</th>
+      <th>Price (₹/kg)</th>
+      <th>Last Updated</th>
+    </tr>
+    <tr>
+      <td>Wheat</td>
+      <td>Pune</td>
+      <td>24</td>
+      <td>27 Nov 2025</td>
+    </tr>
+    <tr>
+      <td>Rice</td>
+      <td>Nashik</td>
+      <td>32</td>
+      <td>27 Nov 2025</td>
+    </tr>
+    <tr>
+      <td>Maize</td>
+      <td>Satara</td>
+      <td>20</td>
+      <td>27 Nov 2025</td>
+    </tr>
+    <tr>
+      <td>Soybean</td>
+      <td>Kolhapur</td>
+      <td>45</td>
+      <td>27 Nov 2025</td>
+    </tr>
+  </table>
+</section>
+<script src="script.js"></script>
+
+</body>
+</html>

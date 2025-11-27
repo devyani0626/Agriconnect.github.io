@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriConnect - Home</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>AgriConnect</h1>
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="features.html">Features</a>
+    <a href="advisory.html">Advisory</a>
+    <a href="market.html">Market Prices</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="summary.html">Summary</a>
+    <a href="login.html">Logout</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Welcome to AgriConnect</h2>
+  <p>Smart crop advice, real-time market prices, and micro-finance support.</p>
+  <a class="btn" href="features.html">Explore Features</a>
+  <img src="https://via.placeholder.com/300x200.png?text=Interactive+Image" class="hero-img" alt="Farmer Image">
+</section>
+
+<section class="interactive-cards">
+  <h3>Quick Access</h3>
+  <div class="card-grid">
+    <div class="card">Crop Advisory</div>
+    <div class="card">Market Prices</div>
+    <div class="card">Loan Assistance</div>
+    <div class="card">Download PDF</div>
+  </div>
+</section>
+
+<button class="btn" onclick="downloadPDF()">Download Venture PDF</button>
+
+<script>
+function downloadPDF(){
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    doc.text("AgriConnect Venture Journey", 10, 10);
+    doc.text("Problem: Farmers lack smart digital support.", 10, 20);
+    doc.text("Impact: Crop loss, low income, dependency on middlemen.", 10, 30);
+    doc.text("Solution: AgriConnect provides advice, market, and micro-finance.", 10, 40);
+    doc.save("AgriConnect_Venture_Journey.pdf");
+}
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>
